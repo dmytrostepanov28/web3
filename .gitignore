@@ -1,0 +1,30 @@
+# Залежності
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Змінні оточення (містять приватні ключі!)
+.env
+.env.local
+.env.*.local
+
+# Логи
+*.log
+logs/
+
+# Операційна система
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Типові файли
+*.tmp
+*.temp
+

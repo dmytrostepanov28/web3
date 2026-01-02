@@ -1,0 +1,792 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Двоколонковий layout */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 20px;
+    align-items: start;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sidebar-column {
+    position: sticky;
+    top: 20px;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.tooltip {
+    display: inline-block;
+    margin-left: 5px;
+    cursor: help;
+    color: #667eea;
+    font-size: 0.85em;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group input[type="password"] {
+    padding-right: 50px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 38px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    padding: 5px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.toggle-password:hover {
+    opacity: 1;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+    font-size: 0.85em;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease;
+}
+
+.status.info {
+    background: #e3f2fd;
+    color: #1976d2;
+    border-left: 4px solid #1976d2;
+}
+
+.status.success {
+    background: #e8f5e9;
+    color: #388e3c;
+    border-left: 4px solid #388e3c;
+}
+
+.status.error {
+    background: #ffebee;
+    color: #d32f2f;
+    border-left: 4px solid #d32f2f;
+}
+
+.status.hidden {
+    display: none;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #f5f5f5;
+    animation: fadeIn 0.3s ease;
+}
+
+.result.hidden {
+    display: none;
+}
+
+.result-header {
+    margin-bottom: 15px;
+}
+
+.result-header h3 {
+    color: #333;
+    font-size: 1.3em;
+}
+
+.result-header.error h3 {
+    color: #d32f2f;
+}
+
+.result-content {
+    line-height: 1.8;
+}
+
+.tx-hash {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tx-hash strong {
+    color: #555;
+}
+
+.hash {
+    font-family: 'Courier New', monospace;
+    background: #f0f0f0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    word-break: break-all;
+    flex: 1;
+    min-width: 200px;
+}
+
+.copy-btn {
+    padding: 8px 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background 0.3s;
+}
+
+.copy-btn:hover {
+    background: #5568d3;
+}
+
+.tx-details {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.tx-details p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.tx-links {
+    margin-top: 15px;
+}
+
+.btn-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+
+.btn-link:hover {
+    background: #5568d3;
+}
+
+.info-card,
+.warning-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.info-card h3,
+.warning-card h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.transaction-info {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.transaction-info p {
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.transaction-info p.info {
+    color: #1976d2;
+}
+
+.transaction-info p.success {
+    color: #388e3c;
+    font-weight: 600;
+}
+
+.transaction-info p.error {
+    color: #d32f2f;
+}
+
+.warning-card {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+}
+
+.warning-card h3 {
+    color: #856404;
+}
+
+.warning-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.warning-card li {
+    margin: 10px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #856404;
+}
+
+.warning-card li:before {
+    content: "⚠️";
+    position: absolute;
+    left: 0;
+}
+
+/* Стилі для тестових ключів */
+.test-keys-card {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    border-left: 4px solid #4caf50;
+    padding: 20px !important;
+    max-height: calc(100vh - 175px);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.test-keys-card h3 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.test-warning {
+    background: #fff3cd;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border-left: 4px solid #ffc107;
+    color: #856404;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+.test-keys-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.test-key-item {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.test-key-item h4 {
+    color: #2e7d32;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+}
+
+.test-key-info p {
+    margin: 4px 0;
+    color: #555;
+    font-size: 0.8em;
+}
+
+.test-key {
+    display: block;
+    background: #f5f5f5;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.75em;
+    word-break: break-all;
+    margin: 6px 0;
+    color: #333;
+    border: 1px solid #ddd;
+    line-height: 1.3;
+}
+
+.test-recipients {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.test-recipients h4 {
+    color: #2e7d32;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+
+.test-recipients-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-test {
+    width: 100%;
+    padding: 8px;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-top: 8px;
+    font-size: 0.85em;
+}
+
+.btn-test:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.btn-test-small {
+    padding: 6px 10px;
+    background: #81c784;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: all 0.3s;
+    font-family: 'Courier New', monospace;
+}
+
+.btn-test-small:hover {
+    background: #66bb6a;
+    transform: translateY(-2px);
+}
+
+.btn-test-secondary {
+    padding: 8px 12px;
+    background: #66bb6a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin: 4px;
+    font-size: 0.85em;
+}
+
+.btn-test-secondary:hover {
+    background: #4caf50;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+.test-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* Стилі для Faucet секції */
+.faucet-card {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left: 4px solid #2196f3;
+    margin-bottom: 20px;
+}
+
+.faucet-card h3 {
+    color: #1565c0;
+    margin-bottom: 15px;
+}
+
+.faucet-info {
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.faucet-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.faucet-section {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.faucet-section h4 {
+    color: #1565c0;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.faucet-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.faucet-btn {
+    display: block;
+    padding: 12px 15px;
+    background: #2196f3;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(33, 150, 243, 0.3);
+}
+
+.faucet-btn:hover {
+    background: #1976d2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.4);
+}
+
+.faucet-instructions {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.faucet-instructions h4 {
+    color: #1565c0;
+    margin-bottom: 15px;
+}
+
+.faucet-instructions ol {
+    margin-left: 20px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.faucet-instructions li {
+    margin: 8px 0;
+}
+
+/* Стилі для об'єднаної секції faucet */
+.faucet-section-inline {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #4caf50;
+}
+
+.faucet-section-inline h4 {
+    color: #2e7d32;
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+
+.faucet-info-small {
+    color: #555;
+    font-size: 0.8em;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.faucet-note {
+    background: #fff3cd;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border-left: 3px solid #ffc107;
+    color: #856404;
+    font-size: 0.75em;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.faucet-note strong {
+    color: #856404;
+}
+
+.faucet-buttons-compact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.faucet-section-compact {
+    background: #f5f5f5;
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+.faucet-section-compact h5 {
+    color: #2e7d32;
+    margin-bottom: 6px;
+    font-size: 0.85em;
+}
+
+.faucet-links-compact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.faucet-btn-small {
+    padding: 5px 10px;
+    background: #2196f3;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.75em;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.faucet-btn-small:hover {
+    background: #1976d2;
+    transform: translateY(-1px);
+}
+
+/* Адаптивність для тестових ключів */
+@media (max-width: 600px) {
+    .test-keys-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .test-recipients-list {
+        flex-direction: column;
+    }
+    
+    .btn-test-small {
+        width: 100%;
+    }
+    
+    .test-actions {
+        flex-direction: column;
+    }
+    
+    .btn-test-secondary {
+        width: 100%;
+    }
+
+    .faucet-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .faucet-btn {
+        width: 100%;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивність */
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar-column {
+        position: static;
+    }
+
+    .test-keys-card {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2em;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .tx-hash {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hash {
+        width: 100%;
+    }
+
+    .faucet-links-compact {
+        flex-direction: column;
+    }
+
+    .faucet-btn-small {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Скроллбар для transaction-info */
+.transaction-info::-webkit-scrollbar {
+    width: 8px;
+}
+
+.transaction-info::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.transaction-info::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.transaction-info::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Скроллбар для test-keys-card */
+.test-keys-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.test-keys-card::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.test-keys-card::-webkit-scrollbar-thumb {
+    background: #4caf50;
+    border-radius: 4px;
+}
+
+.test-keys-card::-webkit-scrollbar-thumb:hover {
+    background: #45a049;
+}
+

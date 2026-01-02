@@ -1,0 +1,26 @@
+{
+  "name": "web3-token-sender",
+  "version": "1.0.0",
+  "description": "Скрипт для відправки токенів у Web3 мережі",
+  "main": "sendTokens.js",
+  "type": "module",
+  "scripts": {
+    "start": "node sendTokens.js",
+    "send": "node sendTokens.js",
+    "serve": "npx http-server . -p 8080 -o"
+  },
+  "keywords": [
+    "web3",
+    "ethereum",
+    "blockchain",
+    "token",
+    "transfer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.9.0",
+    "dotenv": "^16.3.1"
+  }
+}
+

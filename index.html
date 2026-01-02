@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 Token Sender - Демо</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Web3 Token Sender</h1>
+            <p class="subtitle">Відправка токенів у Web3 мережі</p>
+        </header>
+
+        <div class="main-layout">
+            <div class="form-column">
+                <div class="card">
+                    <form id="sendForm">
+                        <div class="form-group">
+                            <label for="privateKey">
+                                🔑 Приватний ключ відправника
+                                <span class="tooltip" data-tooltip="Ваш приватний ключ (з префіксом 0x або без)">ℹ️</span>
+                            </label>
+                            <input 
+                                type="password" 
+                                id="privateKey" 
+                                placeholder="0x1234..." 
+                                required
+                            >
+                            <button type="button" class="toggle-password" onclick="togglePassword('privateKey')">👁️</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">
+                                💰 Сума переказу (ETH)
+                            </label>
+                            <input 
+                                type="number" 
+                                id="amount" 
+                                step="0.000000000000000001" 
+                                min="0" 
+                                placeholder="0.1" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recipient">
+                                📥 Адреса одержувача
+                            </label>
+                            <input 
+                                type="text" 
+                                id="recipient" 
+                                placeholder="0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rpcUrl">
+                                🔗 RPC URL (опціонально)
+                            </label>
+                            <input 
+                                type="text" 
+                                id="rpcUrl" 
+                                placeholder="https://eth.llamarpc.com"
+                            >
+                            <small>Якщо не вказано, використовується публічний провайдер</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="network">
+                                🌍 Мережа
+                            </label>
+                            <select id="network">
+                                <option value="mainnet">Ethereum Mainnet</option>
+                                <option value="sepolia">Sepolia Testnet</option>
+                                <option value="goerli">Goerli Testnet</option>
+                                <option value="custom">Власний RPC</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="sendBtn">
+                            📤 Відправити транзакцію
+                        </button>
+                    </form>
+
+                    <div id="status" class="status hidden"></div>
+                    <div id="result" class="result hidden"></div>
+                </div>
+
+                <div class="info-card">
+                    <h3>📋 Інформація про транзакцію</h3>
+                    <div id="transactionInfo" class="transaction-info">
+                        <p>Заповніть форму та натисніть "Відправити транзакцію"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-column">
+                <div class="card test-keys-card">
+                    <h3>🧪 Тестові ключі та Faucet</h3>
+                    <p class="test-warning">⚠️ Ці ключі призначені ТІЛЬКИ для тестових мереж (Sepolia, Goerli). НЕ використовуйте на Mainnet!</p>
+                    
+                    <div class="test-keys-grid">
+                        <div class="test-key-item">
+                            <h4>🔑 Тестовий ключ #1</h4>
+                            <div class="test-key-info">
+                                <p><strong>Приватний ключ:</strong></p>
+                                <code class="test-key">0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80</code>
+                                <p><strong>Адреса:</strong> <code>0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266</code></p>
+                                <button class="btn-test" onclick="fillTestData(1)">📝 Заповнити форму</button>
+                            </div>
+                        </div>
+
+                        <div class="test-key-item">
+                            <h4>🔑 Тестовий ключ #2</h4>
+                            <div class="test-key-info">
+                                <p><strong>Приватний ключ:</strong></p>
+                                <code class="test-key">0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d</code>
+                                <p><strong>Адреса:</strong> <code>0x70997970C51812dc3A010C7d01b50e0d17dc79C8</code></p>
+                                <button class="btn-test" onclick="fillTestData(2)">📝 Заповнити форму</button>
+                            </div>
+                        </div>
+
+                        <div class="test-key-item">
+                            <h4>🔑 Тестовий ключ #3</h4>
+                            <div class="test-key-info">
+                                <p><strong>Приватний ключ:</strong></p>
+                                <code class="test-key">0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a</code>
+                                <p><strong>Адреса:</strong> <code>0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC</code></p>
+                                <button class="btn-test" onclick="fillTestData(3)">📝 Заповнити форму</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="test-recipients">
+                        <h4>📥 Тестові адреси одержувачів:</h4>
+                        <div class="test-recipients-list">
+                            <button class="btn-test-small" onclick="fillRecipient('0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0')">
+                                Адреса #1: 0x742d35...bEb0
+                            </button>
+                            <button class="btn-test-small" onclick="fillRecipient('0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65')">
+                                Адреса #2: 0x15d34A...6A65
+                            </button>
+                            <button class="btn-test-small" onclick="fillRecipient('0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc')">
+                                Адреса #3: 0x996550...A4dc
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="test-actions">
+                        <button class="btn-test-secondary" onclick="fillTestData('quick')">⚡ Швидке тестування (0.001 ETH)</button>
+                        <button class="btn-test-secondary" onclick="clearForm()">🗑️ Очистити форму</button>
+                    </div>
+
+                    <div class="faucet-section-inline">
+                        <h4>🚰 Отримайте тестові ETH (Faucet)</h4>
+                        <p class="faucet-info-small">Для тестування на тестових мережах вам потрібні тестові ETH:</p>
+                        <div class="faucet-note">
+                            <strong>💡 Примітка:</strong> Більшість faucet вимагають реєстрацію або баланс на Mainnet. Рекомендовані (⭐): Infura, Chainlink (потрібна реєстрація) або PoW Faucet (без реєстрації). Альтернатива: створіть новий акаунт через MetaMask для отримання тестових ETH.
+                        </div>
+                        
+                        <div class="faucet-buttons-compact">
+                            <div class="faucet-section-compact">
+                                <h5>🌐 Sepolia</h5>
+                                <div class="faucet-links-compact">
+                                    <a href="https://www.infura.io/faucet/sepolia" target="_blank" class="faucet-btn-small" title="Рекомендовано - потрібна реєстрація">
+                                        Infura ⭐⭐
+                                    </a>
+                                    <a href="https://faucet.chain.link/sepolia" target="_blank" class="faucet-btn-small" title="Рекомендовано - потрібна реєстрація">
+                                        Chainlink ⭐⭐
+                                    </a>
+                                    <a href="https://staging-faucet.sepolia.dev/" target="_blank" class="faucet-btn-small" title="Офіційний Sepolia faucet">
+                                        Sepolia.dev ⭐
+                                    </a>
+                                    <a href="https://sepolia-faucet.pk910.de/" target="_blank" class="faucet-btn-small" title="PoW Faucet - може не працювати">
+                                        PoW Faucet
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="faucet-section-compact">
+                                <h5>🌐 Goerli</h5>
+                                <div class="faucet-links-compact">
+                                    <a href="https://goerlifaucet.com/" target="_blank" class="faucet-btn-small">
+                                        GoerliFaucet
+                                    </a>
+                                    <a href="https://faucet.quicknode.com/ethereum/goerli" target="_blank" class="faucet-btn-small">
+                                        QuickNode
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-card">
+            <h3>⚠️ Попередження</h3>
+            <ul>
+                <li>Ніколи не діліться своїм приватним ключем</li>
+                <li>Перевіряйте адресу одержувача перед відправкою</li>
+                <li>Починайте з малих сум для тестування</li>
+                <li>Використовуйте тестові мережі для практики</li>
+                <li>Тестові ETH працюють тільки на тестових мережах</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Завантаження ethers.js з кількох CDN для надійності -->
+    <script>
+        // Функція для завантаження ethers.js з fallback
+        function loadEthers() {
+            const cdnUrls = [
+                'https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js',
+                'https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js',
+                'https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js'
+            ];
+            
+            let currentIndex = 0;
+            
+            function tryLoad(index) {
+                if (index >= cdnUrls.length) {
+                    console.error('Не вдалося завантажити ethers.js з жодного CDN');
+                    document.body.innerHTML = `
+                        <div class="container">
+                            <div class="card" style="text-align: center; padding: 40px;">
+                                <h2 style="color: #d32f2f;">❌ Помилка завантаження</h2>
+                                <p style="margin: 20px 0;">Не вдалося завантажити ethers.js з CDN.</p>
+                                <p style="margin: 20px 0;">Можливі причини:</p>
+                                <ul style="text-align: left; display: inline-block; margin: 20px 0;">
+                                    <li>Відсутнє підключення до інтернету</li>
+                                    <li>Блокування CDN файрволом або адблокером</li>
+                                    <li>Тимчасові проблеми з CDN серверами</li>
+                                </ul>
+                                <p style="margin: 20px 0;">
+                                    <strong>Рішення:</strong><br>
+                                    1. Перевірте підключення до інтернету<br>
+                                    2. Вимкніть адблокер для цього сайту<br>
+                                    3. Спробуйте використати Node.js версію: <code>node sendTokens.js</code>
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const script = document.createElement('script');
+                script.src = cdnUrls[index];
+                script.onload = function() {
+                    console.log('ethers.js завантажено з:', cdnUrls[index]);
+                    // Завантажуємо browser.js після успішного завантаження ethers
+                    const browserScript = document.createElement('script');
+                    browserScript.src = 'browser.js';
+                    document.body.appendChild(browserScript);
+                };
+                script.onerror = function() {
+                    console.warn('Не вдалося завантажити з:', cdnUrls[index]);
+                    tryLoad(index + 1);
+                };
+                document.head.appendChild(script);
+            }
+            
+            tryLoad(0);
+        }
+        
+        // Завантажуємо ethers.js при завантаженні сторінки
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadEthers);
+        } else {
+            loadEthers();
+        }
+    </script>
+</body>
+</html>
+
