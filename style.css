@@ -666,36 +666,6 @@ header h1 {
     transform: translateY(-1px);
 }
 
-/* Адаптивність для тестових ключів */
-@media (max-width: 600px) {
-    .test-keys-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .test-recipients-list {
-        flex-direction: column;
-    }
-    
-    .btn-test-small {
-        width: 100%;
-    }
-    
-    .test-actions {
-        flex-direction: column;
-    }
-    
-    .btn-test-secondary {
-        width: 100%;
-    }
-
-    .faucet-buttons {
-        grid-template-columns: 1fr;
-    }
-
-    .faucet-btn {
-        width: 100%;
-    }
-}
 
 @keyframes fadeIn {
     from {
@@ -709,9 +679,29 @@ header h1 {
 }
 
 /* Адаптивність */
-@media (max-width: 1200px) {
+
+/* Ноутбук з невеликим екраном (до 1400px) */
+@media (max-width: 1400px) {
+    .container {
+        max-width: 1200px;
+    }
+    
+    .main-layout {
+        grid-template-columns: 1fr 380px;
+        gap: 18px;
+    }
+}
+
+/* Планшет (до 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+    
     .main-layout {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .sidebar-column {
@@ -722,33 +712,257 @@ header h1 {
         max-height: none;
         overflow-y: visible;
     }
+    
+    .test-keys-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 15px;
+    }
+    
+    .card {
+        padding: 25px;
+    }
 }
 
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 2em;
+/* Планшет в портретній орієнтації (до 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
     }
-
+    
+    header h1 {
+        font-size: 2.2em;
+    }
+    
+    .subtitle {
+        font-size: 1.1em;
+    }
+    
     .card {
         padding: 20px;
+        border-radius: 12px;
+    }
+    
+    .form-group {
+        margin-bottom: 20px;
+    }
+    
+    .test-keys-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .faucet-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Мобільний (до 600px) */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .container {
+        max-width: 100%;
+    }
+    
+    header {
+        margin-bottom: 20px;
+    }
+    
+    header h1 {
+        font-size: 1.8em;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        font-size: 1em;
+    }
+
+    .main-layout {
+        gap: 15px;
+    }
+    
+    .card {
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .form-group {
+        margin-bottom: 18px;
+    }
+    
+    .form-group label {
+        font-size: 0.9em;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 10px 12px;
+        font-size: 0.95em;
+    }
+    
+    .btn-primary {
+        padding: 12px;
+        font-size: 1em;
     }
 
     .tx-hash {
         flex-direction: column;
         align-items: flex-start;
+        gap: 10px;
     }
 
     .hash {
         width: 100%;
+        font-size: 0.8em;
     }
-
+    
+    .copy-btn {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .test-keys-card {
+        padding: 15px !important;
+    }
+    
+    .test-keys-card h3 {
+        font-size: 1.1em;
+        margin-bottom: 8px;
+    }
+    
+    .test-warning {
+        padding: 8px;
+        font-size: 0.8em;
+        margin-bottom: 12px;
+    }
+    
+    .test-key-item {
+        padding: 10px;
+    }
+    
+    .test-key-item h4 {
+        font-size: 0.9em;
+        margin-bottom: 6px;
+    }
+    
+    .test-key {
+        padding: 6px;
+        font-size: 0.7em;
+        margin: 4px 0;
+    }
+    
+    .btn-test {
+        padding: 8px;
+        font-size: 0.8em;
+    }
+    
+    .test-recipients {
+        padding: 12px;
+    }
+    
+    .test-recipients h4 {
+        font-size: 0.85em;
+    }
+    
+    .test-recipients-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .btn-test-small {
+        width: 100%;
+        padding: 8px;
+        font-size: 0.75em;
+    }
+    
+    .test-actions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .btn-test-secondary {
+        width: 100%;
+        padding: 10px;
+        font-size: 0.85em;
+    }
+    
+    .faucet-section-inline {
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+    
+    .faucet-section-inline h4 {
+        font-size: 0.95em;
+    }
+    
+    .faucet-note {
+        padding: 8px;
+        font-size: 0.7em;
+        margin-bottom: 10px;
+    }
+    
+    .faucet-section-compact {
+        padding: 10px;
+    }
+    
+    .faucet-section-compact h5 {
+        font-size: 0.8em;
+    }
+    
     .faucet-links-compact {
         flex-direction: column;
+        gap: 6px;
     }
 
     .faucet-btn-small {
         width: 100%;
         text-align: center;
+        padding: 8px;
+        font-size: 0.7em;
+    }
+    
+    .info-card,
+    .warning-card {
+        padding: 15px;
+    }
+    
+    .info-card h3,
+    .warning-card h3 {
+        font-size: 1.1em;
+        margin-bottom: 12px;
+    }
+    
+    .transaction-info {
+        max-height: 200px;
+        font-size: 0.85em;
+        padding: 8px;
+    }
+    
+    .status {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+    
+    .result {
+        padding: 15px;
+    }
+    
+    .result-header h3 {
+        font-size: 1.2em;
+    }
+    
+    .tx-details p {
+        font-size: 0.9em;
+        margin: 6px 0;
+    }
+    
+    .btn-link {
+        width: 100%;
+        text-align: center;
+        padding: 10px;
     }
 }
 
